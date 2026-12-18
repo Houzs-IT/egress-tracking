@@ -160,3 +160,14 @@ test("loads through require too (tsx, CJS bundlers)", async () => {
   const req = createRequire(import.meta.url);
   assert.equal(typeof req("egress-tracking").countPoolerBytes, "function");
 });
+
+test("two copies of the package share one caller store and one logger", async () => {
+  const { pathToFileURL } = await import("node:url");
+  const { resolve } = await import("node:path");
+  const copy = await import(pathToFileURL(resolve("dist/index.js")).href + "?copy");
+  const sql = copy.countPoolerBytes(fakeSql());
+  await withEgressCaller("cron:shared", async () => {
+    await sql.unsafe("select * from t");
+  });
+  assert.deepEqual(lines.map((l) => l.caller), ["cron:shared"]);
+});

@@ -12,7 +12,7 @@ Neither Supabase's logs nor `pg_stat_statements` carry a byte size, so these lin
 ## Install
 
 ```sh
-pnpm add github:Houzs-IT/egress-tracking#v0.1.1
+pnpm add github:Houzs-IT/egress-tracking#v0.1.2
 ```
 
 It is a public repo, so CI in any org can install it without a token. `dist/` is committed, so nothing is built at install time. The only runtime import is `node:async_hooks`, which needs `nodejs_compat` on Workers.

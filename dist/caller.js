@@ -1,29 +1,29 @@
-import { AsyncLocalStorage } from "node:async_hooks";
-const callerStore = new AsyncLocalStorage();
+import { state } from "./state.js";
 /**
  * Run fn with a caller label (an API route, a cron job, a webhook step) that
  * every query and REST read under it is counted against. Nests as outer>inner.
  */
 export function withEgressCaller(label, fn) {
+    const { callerStore } = state();
     const outer = callerStore.getStore();
     return callerStore.run(outer ? `${outer}>${label}` : label, fn);
 }
-let fallback = () => undefined;
 /**
  * Where the label comes from when no withEgressCaller is in effect, for a
  * framework that already knows the current route in its own async store (Next's
  * workAsyncStorage, say), so no wrapper is needed on every handler.
  */
 export function setEgressCallerFallback(fn) {
-    fallback = fn;
+    state().fallback = fn;
 }
 /** The caller label in effect now: the innermost withEgressCaller, else the fallback, else "-". */
 export function egressCaller() {
-    const own = callerStore.getStore();
+    const s = state();
+    const own = s.callerStore.getStore();
     if (own)
         return own;
     try {
-        return fallback() || "-";
+        return s.fallback() || "-";
     }
     catch {
         return "-";
