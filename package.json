@@ -1,0 +1,33 @@
+{
+  "name": "houzs-egress",
+  "version": "0.1.0",
+  "description": "Count Supabase egress per table and caller: Supabase REST (PostgREST) responses and Shared Pooler (postgres.js) queries, as structured log lines.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "postgres": "^3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "postgres": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "postgres": "^3.4.9",
+    "typescript": "^5.6.0"
+  }
+}
