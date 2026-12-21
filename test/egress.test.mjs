@@ -158,7 +158,7 @@ test("the fallback names the caller outside withEgressCaller, and an own label w
 test("loads through require too (tsx, CJS bundlers)", async () => {
   const { createRequire } = await import("node:module");
   const req = createRequire(import.meta.url);
-  assert.equal(typeof req("egress-tracking").countPoolerBytes, "function");
+  assert.equal(typeof req("@houzs-it/egress-tracking").countPoolerBytes, "function");
 });
 
 test("two copies of the package share one caller store and one logger", async () => {

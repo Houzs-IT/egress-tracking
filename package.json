@@ -1,6 +1,6 @@
 {
-  "name": "egress-tracking",
-  "version": "0.1.2",
+  "name": "@houzs-it/egress-tracking",
+  "version": "0.1.3",
   "description": "Count Supabase egress per table and caller: Supabase REST (PostgREST) responses and Shared Pooler (postgres.js) queries, as structured log lines.",
   "license": "UNLICENSED",
   "type": "module",

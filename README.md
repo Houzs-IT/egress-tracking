@@ -1,4 +1,4 @@
-# egress-tracking
+# @houzs-it/egress-tracking
 
 Count Supabase egress per table and per caller, every day, as structured log lines. Extracted from the Houzs ERP (`backend/src/lib/rest-egress.ts`, `backend/src/db/pooler-egress.ts`), so every Houzs backend on the shared Supabase project logs the same lines.
 
@@ -12,7 +12,7 @@ Neither Supabase's logs nor `pg_stat_statements` carry a byte size, so these lin
 ## Install
 
 ```sh
-pnpm add github:Houzs-IT/egress-tracking#v0.1.2
+pnpm add @houzs-it/egress-tracking@github:Houzs-IT/egress-tracking#v0.1.3
 ```
 
 It is a public repo, so CI in any org can install it without a token. `dist/` is committed, so nothing is built at install time. The only runtime import is `node:async_hooks`, which needs `nodejs_compat` on Workers.
@@ -22,7 +22,7 @@ It is a public repo, so CI in any org can install it without a token. `dist/` is
 ```ts
 import postgres from "postgres";
 import { createClient } from "@supabase/supabase-js";
-import { countPoolerBytes, countingFetch, withEgressCaller, callerPath } from "egress-tracking";
+import { countPoolerBytes, countingFetch, withEgressCaller, callerPath } from "@houzs-it/egress-tracking";
 
 // Shared Pooler: wrap the postgres.js client (Drizzle on top works unchanged).
 const sql = countPoolerBytes(postgres(url, { prepare: false, max: 1 }));
