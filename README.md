@@ -55,4 +55,4 @@ npm install
 npm test   # builds dist/, then runs node --test
 ```
 
-Commit `dist/` with every change, then tag a new version (`git tag v0.1.1 && git push --tags`) and move each backend's pin to it.
+Change it through a pull request: CI runs the tests and fails if the committed `dist/` differs from what `src/` builds to. After merge, bump `version` in `package.json`, tag it (`git tag v0.1.4 && git push --tags`; CI checks the tag matches the version), and move each backend's pin to it.
