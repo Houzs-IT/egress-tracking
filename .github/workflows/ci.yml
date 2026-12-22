@@ -4,7 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ["v*"]
 
 permissions:
   contents: read
@@ -20,9 +19,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # dist/ is what backends run: it must be exactly what src/ builds to.
-      - name: dist/ matches src/
-        run: git diff --exit-code -- dist
-      - name: tag matches package.json version
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: package installs and runs
+        run: npm run check:package

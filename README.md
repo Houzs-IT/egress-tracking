@@ -12,10 +12,10 @@ Neither Supabase's logs nor `pg_stat_statements` carry a byte size, so these lin
 ## Install
 
 ```sh
-pnpm add @houzs-it/egress-tracking@github:Houzs-IT/egress-tracking#v0.1.3
+pnpm add https://github.com/Houzs-IT/egress-tracking/releases/download/v0.1.4/houzs-it-egress-tracking-0.1.4.tgz
 ```
 
-It is a public repo, so CI in any org can install it without a token. `dist/` is committed, so nothing is built at install time. The only runtime import is `node:async_hooks`, which needs `nodejs_compat` on Workers.
+It is a public repo, so CI in any org can install it without a token. The file is built when a version is tagged, so nothing is built at install time. From v0.1.4 `dist/` is not in Git, so do not install from a Git tag; v0.1.3 and older still work that way. The only runtime import is `node:async_hooks`, which needs `nodejs_compat` on Workers.
 
 ## Use
 
@@ -55,4 +55,4 @@ npm install
 npm test   # builds dist/, then runs node --test
 ```
 
-Change it through a pull request: CI runs the tests and fails if the committed `dist/` differs from what `src/` builds to. After merge, bump `version` in `package.json`, tag it (`git tag v0.1.4 && git push --tags`; CI checks the tag matches the version), and move each backend's pin to it.
+Change it through a pull request and bump `version` in `package.json` in the same PR. CI runs the tests, then packs the package, installs it in an empty folder and runs it. After merge, tag `main` (`git tag v0.1.5 && git push origin v0.1.5`): the Release workflow checks that the tag matches the version, builds the package and attaches it to a GitHub Release. Then move each backend's install link to it.
